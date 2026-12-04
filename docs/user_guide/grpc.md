@@ -18,11 +18,12 @@ WATCH_INTERVAL = 5
 WATCH_MAX_DURATION = 3600
 ```
 Brief explanation of parameters:
-- GRPC_ENABLE (`true/false`) enable/disable gRPC at the install time (default false).
-- GRPC_PORT (int) - port gRPC server is listening on (default 9090).
-- GRPC_REFLECTION (`true/false`) - enable/disable gRPC reflection, auto-discovery of available gRPC services for clients (default false).
-- WATCH_INTERVAL (seconds, int) - interval for watcher to check job status (default 5s).
-- WATCH_MAX_DURATION (seconds, int) - max wait interval for the job completion (default 1h).
+
+- ```GRPC_ENABLE``` (`true/false`) enable/disable gRPC at the install time (default false).
+- ```GRPC_PORT``` (int) - port gRPC server is listening on (default 9090).
+- ```GRPC_REFLECTION``` (`true/false`) - enable/disable gRPC reflection, auto-discovery of available gRPC services for clients (default false).
+- ```WATCH_INTERVAL``` (seconds, int) - interval for watcher to check job status (default 5s).
+- ```WATCH_MAX_DURATION``` (seconds, int) - max wait interval for the job completion (default 1h).
 
 ## Services Available
 
