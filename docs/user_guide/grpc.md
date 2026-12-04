@@ -1,6 +1,7 @@
 # Kriten gRPC
 
-Kriten supports gRPC from version 1.2.0. That enables efficient communication between client and Kriten, it also enables bi-directional communication with ability to subscribe to a running job and wait for the result, which eliminates a need for polling. Kriten gRPC implementation has same AAA controls as Rest API implementation.
+Kriten supports gRPC from version 1.2.0. This facilitates efficient communication between the client and Kriten, whilst also enabling bi-directional communication. Consequently, users may subscribe to a running job and await the result, thereby eliminating the requirement for polling. Furthermore, the Kriten gRPC implementation incorporates the same AAA controls as the REST API interface.
+
 
 ## Installation
 
@@ -26,12 +27,12 @@ Brief explanation of parameters:
 ## Services Available
 
 - ```kriten.v1.KritenService/ListTasks``` - list task, available for execution;
-- ```kriten.v1.KritenService/RunTask``` - execute task by ID, returns running Job object;
+- ```kriten.v1.KritenService/RunTask``` - execute task, returns running job object;
     * Metadata: `{"task_id": "<UUID>}`
 - ```kriten.v1.KritenService/ListJobs``` - list of all jobs;
-- ```kriten.v1.KritenService/GetJob``` - get Job object by ID with all data;
+- ```kriten.v1.KritenService/GetJob``` - get Job object with all data;
     * Metadata: `{"id": <UUID>}`
-- ```kriten.v1.KritenService/WatchJob``` - gRPC streaming subscription to watch long running Job by ID until completion or WATCH_MAX_DURATION whichever is first;
+- ```kriten.v1.KritenService/WatchJob``` - gRPC streaming subscription to watch a long running job until completion or WATCH_MAX_DURATION whichever is first;
     * Metadata: `{"id": <<UUID>>}`
 
 ## Authentication
@@ -45,7 +46,7 @@ TLS is not currently available, TLS termination can be offered by fronting Ingre
 
 ## Example
 
-We have Kriten gRPC service exposed as NodePort (30090) in a kubernetes cluster:
+Below Kriten gRPC service is exposed as NodePort (30090) in a Kubernetes cluster:
 
 ```sh
 NAME                   TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
@@ -56,9 +57,9 @@ kriten-postgresql      ClusterIP   10.43.137.230   <none>        5432/TCP       
 kriten-postgresql-hl   ClusterIP   None            <none>        5432/TCP         7d21h
 ```
 
-We will be demonstrating gRPC using grpcurl CLI tool (https://github.com/fullstorydev/grpcurl). Kriten proto files are available in repo (https://github.com/kriten-io/kriten/tree/main/proto/kriten/v1)
+We will demonstrate gRPC using open-source grpcurl CLI tool (https://github.com/fullstorydev/grpcurl). Kriten proto files are available in repo (https://github.com/kriten-io/kriten/tree/main/proto/kriten/v1)
 
-We exported API token as Env Var (TOKEN).
+We exported API token as Env Var TOKEN.
 
 Let's explore available services:
 
@@ -74,7 +75,7 @@ kriten.v1.KritenService.RunTask
 kriten.v1.KritenService.WatchJob
 ```
 
-We will demonstrate gRPC with a python Nornir script, which pulls Arista switch inventory from Infrahub SoT and collects set of health metrics from Arista switches via eAPI (https://github.com/kriten-io/kriten-community-toolkit/tree/main/arista-health). We have configured Runner and Task to execute that script and it is available as `aristahealth-nornir` task.
+We will demonstrate gRPC with a python Nornir script, which pulls Arista switch inventory from Infrahub SoT and collects set of health metrics from Arista switches via eAPI and returns result in json format (https://github.com/kriten-io/kriten-community-toolkit/tree/main/arista-health). We have configured Runner and Task to execute that script and it is available as `aristahealth-nornir` task.
 
 ```sh
 bash-3.2$ grpcurl -H token:$TOKEN -import-path ./proto/kriten/v1 -proto kriten.proto -plaintext 192.168.10.190.nip.io:30090 kriten.v1.KritenService.ListTasks
