@@ -72,6 +72,7 @@ nav:
     - Nornir: "user_guide/nornir.md"
     - Ansible: "user_guide/ansible.md"
     - MCP: "user_guide/mcp.md"
+    - gRPC: "user_guide/grpc.md"
 
 copyright: |
   &copy; 2024 <a href="https://github.com/kriten-io"  target="_blank" rel="noopener">Kubecode Limited</a>
